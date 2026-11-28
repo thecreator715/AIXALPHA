@@ -368,3 +368,7 @@
 
 ## v63
 - Beta Lab: the sandbox no longer starts by itself. Opening Beta Lab shows a stopped sandbox; press "Launch sandbox" to run the live Alpha (and "Stop sandbox" to kill it). Auto-build is always off after a page load, so nothing heavy runs in the background.
+
+## v64
+- Beta Lab: auto-build now adds an idea to the Q every 15 s (next idea from Alpha's last NEXT line, else a built-in pool; up to N total, default 12, Q capped at 8) and builds the Q back to back until it is empty.
+- Live activity: a NOW card (phase, current item, elapsed) plus a per-second live feed (preparing, outlining, asking Alpha with seconds waited, applying edits, saving, done/failed). The sandbox is no longer reloaded by log updates. Items that fail twice are dropped from the Q.
