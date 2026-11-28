@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><script>/* freshness guard: if GitHub Pages / the browser served an old copy, reload the newest one once */
-window.APP_BUILD='2026-11-27-v55';
+window.APP_BUILD='2026-11-27-v56';
 (function(){try{if(!/^https?:$/.test(location.protocol)||/claude\.(ai|com)|claudeusercontent/.test(location.hostname))return;
 var K='aix_fresh_try',t=+sessionStorage.getItem(K)||0;if(t>1)return;
 fetch(location.pathname+'?_fresh='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/APP_BUILD='([^']+)'/);if(m&&m[1]!==window.APP_BUILD&&m[1]>window.APP_BUILD){sessionStorage.setItem(K,String(t+1));location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+'&t='+Date.now()+location.hash)}else sessionStorage.removeItem(K)}).catch(function(){})}catch(e){}})();
@@ -410,6 +410,11 @@ pre.cfg{background:#000;border:1px solid var(--b);border-radius:8px;padding:10px
  #stchat,#flist,.ed,#code,#diag{-webkit-overflow-scrolling:touch;touch-action:pan-y}
 }
 
+
+/* v56: views with extra appended panels scroll as one page (fixes overlapping/untappable controls) */
+.view.on:not(#vchat):not(#vstudio){overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+.view.on:not(#vchat):not(#vstudio)>.pad{flex:none;overflow:visible;min-height:auto}
+@media(max-width:900px){button,a,[data-v],input[type=checkbox],select{touch-action:manipulation}}
 </style>
 <style id="deskfix">
 @media(min-width:901px){

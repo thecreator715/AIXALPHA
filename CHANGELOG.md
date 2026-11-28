@@ -341,3 +341,7 @@
 - New Beta Lab tab: AIX Alpha Beta, a separate app that Alpha rebuilds one update at a time (auto every 1–60 min, or Build now).
 - Talk to Alpha to queue builds; Q with reorder/remove; self-improve when the Q is empty.
 - Versions list with rewind, live preview, download, activity log with filter/export and rewind-from-log; Promote to main downloads the build for a reviewed push.
+
+## v56 — Mobile tap fix
+- Pages with extra panels (Credits, Memory, Plug-ins, and others) now scroll as one page, so panels no longer stack on top of each other and every button gets the tap meant for it.
+- Faster, reliable taps on phones (no double-tap zoom delay on buttons).
