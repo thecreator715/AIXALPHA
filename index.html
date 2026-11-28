@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><script>/* freshness guard: if GitHub Pages / the browser served an old copy, reload the newest one once */
-window.APP_BUILD='2026-11-27-v59';
+window.APP_BUILD='2026-11-27-v60';
 (function(){try{if(!/^https?:$/.test(location.protocol)||/claude\.(ai|com)|claudeusercontent/.test(location.hostname))return;
 var K='aix_fresh_try',t=+sessionStorage.getItem(K)||0;if(t>1)return;
 fetch(location.pathname+'?_fresh='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/APP_BUILD='([^']+)'/);if(m&&m[1]!==window.APP_BUILD&&m[1]>window.APP_BUILD){sessionStorage.setItem(K,String(t+1));location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+'&t='+Date.now()+location.hash)}else sessionStorage.removeItem(K)}).catch(function(){})}catch(e){}})();
@@ -4988,7 +4988,7 @@ buildPersonaSel();setStatus();if(S.chats.length)S.cur=S.chats[0].id;renderThread
 let BETA_BASE='';
 function betaShim(){const snap={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v.length<300000)snap[k]=v}}catch{}
  const j=JSON.stringify(snap).replace(/</g,'\\u003c');
- return '<script>(function(){var D='+j+';var M={getItem:function(k){return k in D?D[k]:null},setItem:function(k,v){D[k]=String(v)},removeItem:function(k){delete D[k]},clear:function(){D={}},key:function(i){return Object.keys(D)[i]||null}};Object.defineProperty(M,"length",{get:function(){return Object.keys(D).length}});try{Object.defineProperty(window,"localStorage",{value:M})}catch(e){}'
+ const K=Date.now();return '<script>(function(){var P=window.parent,D;try{if(P.__BETA_K==='+K+'){D=P.__BETA_D}else{D='+j+';P.__BETA_K='+K+';P.__BETA_D=D}}catch(e){D='+j+'}var M={getItem:function(k){return k in D?D[k]:null},setItem:function(k,v){D[k]=String(v)},removeItem:function(k){delete D[k]},clear:function(){D={}},key:function(i){return Object.keys(D)[i]||null}};Object.defineProperty(M,"length",{get:function(){return Object.keys(D).length}});try{Object.defineProperty(window,"localStorage",{value:M})}catch(e){}'
  +'var of=window.fetch;window.fetch=function(u,o){var m=((o&&o.method)||"GET").toUpperCase(),s=String(u&&u.url||u);if(m!=="GET"&&/\\/api\\/(sync|host|admin|marketplace)/.test(s))return Promise.resolve(new Response("{\\"ok\\":true,\\"sandbox\\":true}",{status:200,headers:{"content-type":"application/json"}}));return of.apply(this,arguments)};'
  +'var oo=indexedDB.open.bind(indexedDB);indexedDB.open=function(n,v){return oo("beta_sb_"+n,v)};try{window.__BETA_SANDBOX=1}catch(e){}})()<\/script>'}
 const betaInject=h=>h.replace(/<head[^>]*>/i,m=>m+betaShim());

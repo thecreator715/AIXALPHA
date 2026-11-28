@@ -356,3 +356,6 @@
 ## v59
 - Beta Lab always builds on the live running Alpha (rebases automatically when the app updates; "Rebase on live" button). Old placeholder builds are dropped.
 - Sandbox window: the full Alpha v3.0 runs inside, signed in with a copy of your settings held in memory; cloud saves/hosting/admin writes are blocked, IndexedDB is isolated. Taller preview, Reload, Fullscreen, phone/tablet/desktop widths, hide Q & log.
+
+## v60
+- Beta Lab sandbox: sign-in/settings made inside the sandbox now survive its internal reloads (previously the app reloaded after sign-in and the in-memory copy was wiped, so the sign-in dialog kept coming back).
