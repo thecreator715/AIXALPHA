@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><script>/* freshness guard: if GitHub Pages / the browser served an old copy, reload the newest one once */
-window.APP_BUILD='2026-11-13-v54';
+window.APP_BUILD='2026-11-27-v55';
 (function(){try{if(!/^https?:$/.test(location.protocol)||/claude\.(ai|com)|claudeusercontent/.test(location.hostname))return;
 var K='aix_fresh_try',t=+sessionStorage.getItem(K)||0;if(t>1)return;
 fetch(location.pathname+'?_fresh='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/APP_BUILD='([^']+)'/);if(m&&m[1]!==window.APP_BUILD&&m[1]>window.APP_BUILD){sessionStorage.setItem(K,String(t+1));location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+'&t='+Date.now()+location.hash)}else sessionStorage.removeItem(K)}).catch(function(){})}catch(e){}})();
@@ -800,7 +800,7 @@ html:has(dialog#dlg[open]),body:has(dialog#dlg[open]){overflow:hidden!important;
       </div><div id="vidrow" class="mono" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;margin:6px 0;border:1px solid #059669;border-radius:12px;background:#06281d;font-size:11px;color:#6ee7b7"><b>🎬 VIDEO · LTX-2.5</b><label style="display:flex;align-items:center;gap:6px">Length <select class="tg" id="vdur" title="Video length. 1 credit per second (5 credits minimum). Long clips take a long time to render on the Mac node." style="height:34px;padding:0 10px;min-width:0"></select></label><label style="display:flex;align-items:center;gap:6px">Shape <select class="tg" id="vasp" title="Video shape and size" style="height:34px;padding:0 10px;min-width:0"></select></label><label style="display:flex;align-items:center;gap:6px" title="Fast = quick draft. Better = full guidance sampling, noticeably cleaner and more detailed (about 3x slower). Best = highest quality sampler (about 4x slower). Needs the Mac node with LTX-2.5.">Quality <select class="tg" id="vq" style="height:34px;padding:0 10px;min-width:0"><option value="fast">Fast</option><option value="hq">Better</option><option value="best">Best</option></select></label><label style="display:flex;align-items:center;gap:5px" title="A small AI rewrites your short request into a detailed cinematic video prompt (subject, motion, camera, light, sound). Better prompts give much sharper, more natural clips."><input type="checkbox" id="venh"> AI-enhance prompt</label><label style="display:flex;align-items:center;gap:5px" title="After rendering, the Mac sharpens the clip and upscales it to 1080p tall (Lanczos plus light sharpening). No extra credits."><input type="checkbox" id="vup"> Sharpen + upscale to 1080p</label><span id="vcost" style="margin-left:auto"></span></div><div id="estp"></div><div class="mono" id="estline"></div><div class="mono" id="sub" style="font-size:10px;color:#52525b;padding:3px 4px"></div></div>
       <input type="file" id="camf" accept="image/*" capture="environment" hidden><div id="inp"><div id="attl" class="mono"></div><div id="editban" class="mono" style="display:none"><span>Editing an earlier message — sending replaces it and the replies after it.</span><button type="button" class="btn2" id="editcancel">Cancel</button></div><form id="f"><button type="button" class="btn2" id="att" title="Attach files" aria-label="Attach"></button><button type="button" class="btn2" id="mic" title="Voice input" aria-label="Voice"></button><input type="file" id="fi" multiple hidden><textarea id="q" rows="1" placeholder="Message AIX ALPHA…  (Enter to send · Shift+Enter newline · /help · ⌘K)"></textarea><button class="btn" id="send">SEND ➤</button></form></div>
     </div>
-    <div class="view" id="vana"><div class="pad" id="anabody"></div></div>
+    <div class="view" id="vana"><div class="pad" id="anabody"></div></div><div class="view" id="vbeta"><div class="pad" id="betabody"></div></div>
     <div class="view" id="vstudio"><div class="stwrap">
   <div class="stbar mono">
     <select id="pj"></select><button class="btn2" id="stmore" aria-label="Project menu"></button><button class="btn2" id="pjnew">＋ New</button><button class="btn2" id="pjren">Rename</button><button class="btn2" id="pjdel">Delete</button><button class="btn2" id="pjall">All apps</button><button class="btn2" id="pjcloud">☁ Cloud</button><span id="stsess" class="badge mono" style="margin-left:6px"></span><span id="stbal" class="badge mono" style="margin-left:6px"></span>
@@ -4349,9 +4349,9 @@ function renderGallery(){const all=glItems();const n=k=>all.filter(i=>i.k===k).l
  if(GLIO)GLIO.disconnect();const sent=$('#glsent');if(sent&&'IntersectionObserver' in window){GLIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))glMore()},{rootMargin:'400px'});GLIO.observe(sent)}
  setTimeout(()=>glScale(b),120)}
 window.addEventListener('resize',()=>{const b=$('#gallbody');if(b&&b.offsetParent)glScale(b)});
-const VIEWS=[['chat','Chat','💬'],['studio','Studio','🛠'],['enterprise','Company','🏢'],['market','Market','🛒'],['personas','Personas','🧠'],['memory','Memory','🧩'],['tasks','Tasks','✅'],['gallery','Gallery','🖼'],['api','API','🔑'],['plugins','Plug-ins','🔌'],['sites','Sites','🌐'],['ana','Analytics','📊'],['credits','Credits','◈'],['members','Members','★'],['affiliate','Affiliate','🤝'],['users','Users','👥'],['about','About','ℹ']];
+const VIEWS=[['chat','Chat','💬'],['studio','Studio','🛠'],['enterprise','Company','🏢'],['market','Market','🛒'],['personas','Personas','🧠'],['memory','Memory','🧩'],['tasks','Tasks','✅'],['gallery','Gallery','🖼'],['api','API','🔑'],['plugins','Plug-ins','🔌'],['sites','Sites','🌐'],['ana','Analytics','📊'],['credits','Credits','◈'],['members','Members','★'],['affiliate','Affiliate','🤝'],['users','Users','👥'],['beta','Beta Lab','🧪'],['about','About','ℹ']];
 function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v));document.querySelectorAll('#tabs button,#bnav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  ({ana:renderAna,studio:renderStudio,market:renderMarket,personas:renderPersonas,memory:()=>{renderMemory();memBind()},tasks:renderTasks,gallery:renderGallery,api:renderApi,plugins:async()=>{await loadLive().catch(()=>{});renderPlugins()},sites:renderSites,enterprise:renderEnt,credits:renderCredits,members:renderMembers,affiliate:renderAffiliate,admin:renderAdmin,users:renderUsers,about:renderAbout}[v]||(()=>{}))();
+  ({ana:renderAna,studio:renderStudio,market:renderMarket,personas:renderPersonas,memory:()=>{renderMemory();memBind()},tasks:renderTasks,gallery:renderGallery,api:renderApi,plugins:async()=>{await loadLive().catch(()=>{});renderPlugins()},sites:renderSites,enterprise:renderEnt,credits:renderCredits,members:renderMembers,affiliate:renderAffiliate,admin:renderAdmin,users:renderUsers,about:renderAbout,beta:renderBeta}[v]||(()=>{}))();
   if(v==='members')setTimeout(()=>{try{modPanel();supPanel()}catch{}},60);$('#side').classList.remove('open');$('#scrim').classList.remove('on');window.scrollTo(0,0)}
 $('#tabs').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}" class="${k==='chat'?'on':''}">${l}</button>`).join('');
 $('#bnav').innerHTML=['chat','studio','memory','tasks'].map(k=>{const v=VIEWS.find(x=>x[0]===k);return `<button data-v="${k}" class="${k==='chat'?'on':''}"><span>${ico(k)}</span>${v[1]}</button>`}).join('')+`<button id="bmore"><span>${ico('more')}</span>More</button>`;
@@ -4979,6 +4979,72 @@ buildPersonaSel();setStatus();if(S.chats.length)S.cur=S.chats[0].id;renderThread
  d.addEventListener('click',e=>{if(e.target===d&&d.open){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
  const chk=()=>{try{if(d.open){const r=d.getBoundingClientRect();if(r.width<8||r.height<8||!d.innerHTML.trim())d.close()}}catch{}};
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,300)});addEventListener('pageshow',()=>setTimeout(chk,300));setInterval(chk,4000)})();
+/* ---------------- BETA LAB: AIX Alpha Beta builds itself with Alpha ---------------- */
+const BETA_SEED='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIX Alpha Beta</title><style>body{margin:0;font:15px/1.5 system-ui;background:#07090c;color:#e8edf2;display:grid;place-items:center;min-height:100vh}.c{text-align:center}h1{font-size:28px;letter-spacing:.08em}p{color:#8a96a3}</style></head><body><div class="c"><h1>AIX ALPHA · BETA</h1><p>Build 0. Alpha will grow this app one update at a time.</p></div></body></html>';
+const BETA=Object.assign({q:[],v:[],log:[],cur:-1,on:false,iv:1,next:0,busy:false,auto:true,tab:'build'},store.get('aix3_beta',{}));BETA.busy=false;
+const betaSave=()=>{const {busy,...k}=BETA;store.set('aix3_beta',k)};
+const betaLog=(t,kind,extra)=>{BETA.log.unshift({at:Date.now(),t,kind:kind||'info',...(extra||{})});BETA.log=BETA.log.slice(0,1500);betaSave()};
+async function betaHtml(i){const v=BETA.v[i];if(!v)return BETA_SEED;return (await aget('beta_'+v.id))||BETA_SEED}
+async function betaBuild(manual){
+  if(BETA.busy)return;const item=BETA.q[0]||(BETA.auto?{id:'auto'+Date.now(),text:'Pick ONE small, useful improvement or new feature for this app (better UI, a new tool, polish, bug fix) and implement it.',auto:true}:null);
+  if(!item){BETA.next=Date.now()+BETA.iv*60e3;betaSave();return}
+  BETA.busy=true;const t0=Date.now();betaLog('Build started: '+item.text.slice(0,160),'start');betaRender();
+  try{const cur=await betaHtml(BETA.cur);
+    const p=`You are AIX Alpha (advanced). You are evolving "AIX Alpha Beta", a self-contained single-file HTML web app (inline CSS and JS, no external files except CDN libraries if truly needed). Keep everything that already works.\nCHANGE TO MAKE: ${item.text}\n\nReturn the COMPLETE updated HTML in ONE \`\`\`html block. After the block write one line starting with "CHANGELOG:" summarising what you changed, and one line starting with "NEXT:" suggesting the next improvement.\n\nCURRENT APP:\n\`\`\`html\n${cur.slice(0,140000)}\n\`\`\``;
+    const r=await ask(p,null,null);const tx=(r&&r.text)||'';const html=extractHtml(tx);if(!html)throw new Error('Alpha did not return a full HTML file');
+    const id='b'+Date.now().toString(36);await aput('beta_'+id,html);
+    const ch=(tx.match(/CHANGELOG:\s*(.+)/i)||[])[1]||item.text.slice(0,120),nx=(tx.match(/NEXT:\s*(.+)/i)||[])[1]||'';
+    BETA.v=BETA.v.slice(0,BETA.cur+1);BETA.v.push({id,at:Date.now(),req:item.text,auto:!!item.auto,ch,nx,bytes:html.length,ms:Date.now()-t0});BETA.cur=BETA.v.length-1;
+    if(!item.auto)BETA.q.shift();betaLog('Build '+BETA.v.length+' ready: '+ch,'ok',{ver:BETA.cur,ms:Date.now()-t0});
+  }catch(e){betaLog('Build failed: '+(e.message||e),'err');if(/credit|402|sign in/i.test(String(e.message))){BETA.on=false;betaLog('Auto-build paused (credits or sign-in needed)','warn')}}
+  BETA.busy=false;BETA.next=Date.now()+BETA.iv*60e3;betaSave();betaRender();
+}
+setInterval(()=>{if(BETA.on&&!BETA.busy&&Date.now()>=(BETA.next||0))betaBuild();const c=$('#betacd');if(c)c.textContent=BETA.busy?'building…':BETA.on?Math.max(0,Math.ceil(((BETA.next||0)-Date.now())/1000))+'s':'paused'},1000);
+async function betaTalk(text){BETA.log.unshift({at:Date.now(),t:text,kind:'you'});betaRender();
+  try{const r=await ask('You are AIX Alpha, building the "AIX Alpha Beta" app one update at a time. Its build queue: '+JSON.stringify(BETA.q.map(x=>x.text))+'. Latest change: '+((BETA.v[BETA.cur]||{}).ch||'none')+'. The owner says: "'+text+'". Reply in 1-3 short sentences. If they asked for something to be built, end with a line "QUEUE: <one clear build instruction>" for each item.',null,null);
+    const tx=(r&&r.text)||'';const qs=[...tx.matchAll(/QUEUE:\s*(.+)/gi)].map(m=>m[1].trim());qs.forEach(q=>BETA.q.push({id:'q'+Date.now()+Math.random(),text:q,at:Date.now()}));
+    betaLog(tx.replace(/QUEUE:.*$/gim,'').trim()||'Noted.','alpha');if(qs.length)betaLog('Queued '+qs.length+' build'+(qs.length>1?'s':''),'q')}catch(e){betaLog('Alpha could not reply: '+(e.message||e),'err')}betaSave();betaRender()}
+async function renderBeta(){const el=$('#betabody');if(!el)return;const v=BETA.v[BETA.cur];const T=t=>new Date(t).toLocaleString();
+  const tabs=['build','queue','versions','log'].map(k=>`<button class="btn2${BETA.tab===k?' on':''}" data-bt="${k}">${{build:'Build',queue:'Q ('+BETA.q.length+')',versions:'Versions ('+BETA.v.length+')',log:'Activity log ('+BETA.log.length+')'}[k]}</button>`).join('');
+  const head=`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px"><h2 style="margin:0 12px 0 0">Beta Lab</h2><span class="mono" style="color:var(--m)">AIX Alpha Beta · build ${BETA.cur+1}/${BETA.v.length} · next update <b id="betacd">—</b></span><span style="flex:1"></span>
+  <button class="btn" data-ba="toggle">${BETA.on?'⏸ Pause auto-build':'▶ Start auto-build'}</button><button class="btn2" data-ba="now" ${BETA.busy?'disabled':''}>Build now</button>
+  <label class="mono" style="font-size:12px">every <select id="betaiv">${[1,2,5,10,30,60].map(m=>`<option ${BETA.iv==m?'selected':''}>${m}</option>`).join('')}</select> min</label>
+  <label class="mono" style="font-size:12px"><input type="checkbox" id="betaauto" ${BETA.auto?'checked':''}> self-improve when Q is empty</label></div>
+  <div class="note" style="margin-bottom:10px">Each update is one Alpha request and uses credits like a chat reply. Auto-build runs while this app is open.</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${tabs}</div>`;
+  const talk=`<div style="display:flex;gap:8px;margin:10px 0"><input id="betain" placeholder="Talk to Alpha: “add a dark/light toggle”, “build a notes tool”…" style="flex:1"><button class="btn" data-ba="talk">Send</button><button class="btn2" data-ba="queue">Add to Q</button></div>`;
+  let body='';
+  if(BETA.tab==='build'){body=talk+`<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:12px"><div><iframe id="betafr" sandbox="allow-scripts allow-forms allow-modals allow-popups" style="width:100%;height:62vh;border:1px solid var(--b);border-radius:12px;background:#fff"></iframe><div style="display:flex;gap:6px;margin-top:6px"><button class="btn2" data-ba="dl">Download HTML</button><button class="btn2" data-ba="tab">Open in new tab</button><button class="btn2" data-ba="promote">⬆ Promote to main</button></div></div>
+   <div style="max-height:66vh;overflow:auto">${v?`<div class="card" style="padding:10px;margin-bottom:8px"><b>Build ${BETA.cur+1}</b> · ${T(v.at)}<br>${esc(v.ch)}${v.nx?`<div class="note">Next idea: ${esc(v.nx)} <button class="btn2" data-bnx="1">Queue it</button></div>`:''}</div>`:'<div class="note">No builds yet. Talk to Alpha or press Build now.</div>'}
+   ${BETA.log.slice(0,40).map(l=>`<div style="padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span class="mono" style="color:var(--m);font-size:11px">${new Date(l.at).toLocaleTimeString()} · ${l.kind}</span><br>${esc(l.t)}</div>`).join('')}</div></div>`}
+  if(BETA.tab==='queue')body=talk+(BETA.q.length?BETA.q.map((q,i)=>`<div class="card" style="padding:10px;margin-bottom:6px;display:flex;gap:8px;align-items:center"><b>${i+1}</b><span style="flex:1">${esc(q.text)}</span><button class="btn2" data-bq="${i}" data-dir="-1">↑</button><button class="btn2" data-bq="${i}" data-dir="1">↓</button><button class="btn2" data-bqd="${i}">✕</button></div>`).join(''):'<div class="note">The Q is empty. '+(BETA.auto?'Alpha will self-improve the Beta each update.':'Add something to build.')+'</div>');
+  if(BETA.tab==='versions')body=BETA.v.length?BETA.v.map((x,i)=>`<div class="card" style="padding:10px;margin-bottom:6px;${i===BETA.cur?'border-color:#34d399':''}"><b>Build ${i+1}</b> ${i===BETA.cur?'<span style="color:#34d399">● current</span>':''} · ${T(x.at)} · ${(x.bytes/1024).toFixed(1)} KB · ${Math.round(x.ms/1000)}s ${x.auto?'· self-improve':''}<br><span style="color:var(--m)">Asked:</span> ${esc(x.req.slice(0,200))}<br><span style="color:var(--m)">Changed:</span> ${esc(x.ch)}<div style="margin-top:6px">${i===BETA.cur?'':`<button class="btn2" data-brw="${i}">⟲ Rewind to this build</button>`}</div></div>`).reverse().join('')+`<div class="note">Rewinding makes that build current. The next update continues from it and replaces the later builds.</div>`:'<div class="note">No builds yet.</div>';
+  if(BETA.tab==='log')body=`<div style="display:flex;gap:8px;margin-bottom:8px"><input id="betaf" placeholder="Filter the log" style="flex:1"><button class="btn2" data-ba="logdl">Export log</button><button class="btn2" data-ba="logclr">Clear</button></div><div id="betalog">${BETA.log.map(l=>`<div class="bl" style="padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span class="mono" style="color:${l.kind==='err'?'#f87171':l.kind==='ok'?'#34d399':'var(--m)'};font-size:11px">${T(l.at)} · ${l.kind}</span>${l.ver!=null?` <button class="btn2" style="padding:1px 6px;font-size:11px" data-brw="${l.ver}">⟲ rewind here</button>`:''}<br>${esc(l.t)}</div>`).join('')||'<div class="note">Nothing yet.</div>'}</div>`;
+  el.innerHTML=head+body;
+  const fr=$('#betafr');if(fr)fr.srcdoc=await betaHtml(BETA.cur);
+  const f=$('#betaf');if(f)f.oninput=()=>{const q=f.value.toLowerCase();el.querySelectorAll('.bl').forEach(d=>d.style.display=d.textContent.toLowerCase().includes(q)?'':'none')};
+  const iv=$('#betaiv');if(iv)iv.onchange=()=>{BETA.iv=+iv.value;BETA.next=Date.now()+BETA.iv*60e3;betaLog('Update interval set to '+BETA.iv+' min','set');betaRender()};
+  const au=$('#betaauto');if(au)au.onchange=()=>{BETA.auto=au.checked;betaSave()};
+  const bi=$('#betain');if(bi)bi.onkeydown=e=>{if(e.key==='Enter'&&bi.value.trim()){betaTalk(bi.value.trim());bi.value=''}};
+}
+const betaRender=()=>{if($('#vbeta')&&$('#vbeta').classList.contains('on'))renderBeta()};
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-ba],[data-bt],[data-brw],[data-bq],[data-bqd],[data-bnx]');if(!t||!t.closest('#betabody'))return;
+  if(t.dataset.bt){BETA.tab=t.dataset.bt;betaSave();return renderBeta()}
+  if(t.dataset.brw!=null){const i=+t.dataset.brw;if(!BETA.v[i])return;if(!confirm('Rewind the Beta to build '+(i+1)+'?'))return;BETA.cur=i;betaLog('Rewound to build '+(i+1),'rewind');return renderBeta()}
+  if(t.dataset.bq!=null){const i=+t.dataset.bq,j=i+ +t.dataset.dir;if(j<0||j>=BETA.q.length)return;[BETA.q[i],BETA.q[j]]=[BETA.q[j],BETA.q[i]];betaSave();return renderBeta()}
+  if(t.dataset.bqd!=null){const x=BETA.q.splice(+t.dataset.bqd,1)[0];betaLog('Removed from Q: '+(x&&x.text),'q');return renderBeta()}
+  if(t.dataset.bnx){const v=BETA.v[BETA.cur];if(v&&v.nx){BETA.q.push({id:'q'+Date.now(),text:v.nx,at:Date.now()});betaLog('Queued: '+v.nx,'q');renderBeta()}return}
+  const a=t.dataset.ba,inp=$('#betain');
+  if(a==='toggle'){BETA.on=!BETA.on;BETA.next=BETA.on?Date.now()+1000:0;betaLog(BETA.on?'Auto-build started (every '+BETA.iv+' min)':'Auto-build paused','set');renderBeta()}
+  if(a==='now')betaBuild(true);
+  if(a==='talk'&&inp&&inp.value.trim()){betaTalk(inp.value.trim());inp.value=''}
+  if(a==='queue'&&inp&&inp.value.trim()){BETA.q.push({id:'q'+Date.now(),text:inp.value.trim(),at:Date.now()});betaLog('Queued: '+inp.value.trim(),'q');inp.value='';renderBeta()}
+  if(a==='dl'||a==='tab'){const h=await betaHtml(BETA.cur),u=URL.createObjectURL(new Blob([h],{type:'text/html'}));if(a==='tab')window.open(u,'_blank');else{const l=document.createElement('a');l.href=u;l.download='aix-alpha-beta-build-'+(BETA.cur+1)+'.html';l.click()}}
+  if(a==='promote'){const h=await betaHtml(BETA.cur);const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const l=document.createElement('a');l.href=u;l.download='aix-alpha-PROMOTE-build-'+(BETA.cur+1)+'.html';l.click();BETA.promoted=(BETA.promoted||[]).concat({ver:BETA.cur,at:Date.now()});betaLog('Build '+(BETA.cur+1)+' marked for promotion to main (file downloaded). Main is only replaced after a reviewed push to GitHub.','ok',{ver:BETA.cur});renderBeta()}
+  if(a==='logdl'){const u=URL.createObjectURL(new Blob([JSON.stringify(BETA.log,null,1)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='aix-beta-activity.json';l.click()}
+  if(a==='logclr'&&confirm('Clear the activity log?')){BETA.log=[];betaSave();renderBeta()}
+});
+
 </script>
 </body>
 </html>

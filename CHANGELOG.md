@@ -336,3 +336,8 @@
 ## v54 — Deploy fix
 - Fixed "Could not store site files … operation was aborted": node storage calls had no timeout set, so they were cancelled instantly. Now 30 s.
 - Hosting deploy no longer fails if the node backup copy fails; the site still saves (marketplace publish is a separate flow and unaffected).
+
+## v55 — Beta Lab
+- New Beta Lab tab: AIX Alpha Beta, a separate app that Alpha rebuilds one update at a time (auto every 1–60 min, or Build now).
+- Talk to Alpha to queue builds; Q with reorder/remove; self-improve when the Q is empty.
+- Versions list with rewind, live preview, download, activity log with filter/export and rewind-from-log; Promote to main downloads the build for a reviewed push.
