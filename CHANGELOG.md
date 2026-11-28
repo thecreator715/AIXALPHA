@@ -359,3 +359,6 @@
 
 ## v60
 - Beta Lab sandbox: sign-in/settings made inside the sandbox now survive its internal reloads (previously the app reloaded after sign-in and the in-memory copy was wiped, so the sign-in dialog kept coming back).
+
+## v61
+- Beta Lab is admin only: hidden from tabs and More for everyone else, blocked in setView, and builds/Q/chat/auto-build refuse to run unless signed in as the owner/admin account.
