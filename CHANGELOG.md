@@ -375,3 +375,6 @@
 
 ## v65
 - Beta Lab: the interval is now in seconds, default 10 s (options 5-120 s). It controls both how often a new idea is added to the Q and how often self-improve builds run when the Q is empty. No more minutes.
+
+## v66
+- Beta Lab: the sandbox reloads onto the new build automatically after every build and every rewind, keeps the view you were on, and the header shows "build N/M · reloaded <time>". Your typed message and the rest of the page are no longer re-rendered on each build.
