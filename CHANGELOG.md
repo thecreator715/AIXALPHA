@@ -365,3 +365,6 @@
 
 ## v62
 - Beta Lab: the sandboxed Alpha can no longer open Beta Lab itself (stopped nested copies stacking inside each other, which froze the page). Sandbox also ignores Beta build state/auto-build.
+
+## v63
+- Beta Lab: the sandbox no longer starts by itself. Opening Beta Lab shows a stopped sandbox; press "Launch sandbox" to run the live Alpha (and "Stop sandbox" to kill it). Auto-build is always off after a page load, so nothing heavy runs in the background.
