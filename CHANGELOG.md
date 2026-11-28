@@ -352,3 +352,7 @@
 ## v58
 - Beta Lab: Build 0 is now the real AIX Alpha v3.0 app, run in an isolated sandbox (storage shimmed, no access to your real data). Alpha evolves it with surgical css/js/patch edits instead of rewriting the whole file.
 - Beta Lab: "Build all in Q" runs every queued item back to back; auto-build also chains immediately while the Q has items.
+
+## v59
+- Beta Lab always builds on the live running Alpha (rebases automatically when the app updates; "Rebase on live" button). Old placeholder builds are dropped.
+- Sandbox window: the full Alpha v3.0 runs inside, signed in with a copy of your settings held in memory; cloud saves/hosting/admin writes are blocked, IndexedDB is isolated. Taller preview, Reload, Fullscreen, phone/tablet/desktop widths, hide Q & log.

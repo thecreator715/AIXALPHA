@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><script>/* freshness guard: if GitHub Pages / the browser served an old copy, reload the newest one once */
-window.APP_BUILD='2026-11-27-v58';
+window.APP_BUILD='2026-11-27-v59';
 (function(){try{if(!/^https?:$/.test(location.protocol)||/claude\.(ai|com)|claudeusercontent/.test(location.hostname))return;
 var K='aix_fresh_try',t=+sessionStorage.getItem(K)||0;if(t>1)return;
 fetch(location.pathname+'?_fresh='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(x){var m=x.match(/APP_BUILD='([^']+)'/);if(m&&m[1]!==window.APP_BUILD&&m[1]>window.APP_BUILD){sessionStorage.setItem(K,String(t+1));location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+'&t='+Date.now()+location.hash)}else sessionStorage.removeItem(K)}).catch(function(){})}catch(e){}})();
@@ -4986,14 +4986,20 @@ buildPersonaSel();setStatus();if(S.chats.length)S.cur=S.chats[0].id;renderThread
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,300)});addEventListener('pageshow',()=>setTimeout(chk,300));setInterval(chk,4000)})();
 /* ---------------- BETA LAB: AIX Alpha Beta builds itself with Alpha ---------------- */
 let BETA_BASE='';
-const BETA_SHIM='<script>(function(){function M(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}try{Object.defineProperty(window,\'localStorage\',{value:M()});Object.defineProperty(window,\'sessionStorage\',{value:M()})}catch(e){}})()<\/script>';
-async function betaBase(){if(BETA_BASE)return BETA_BASE;let h=await aget('beta_base');
+function betaShim(){const snap={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k);if(v.length<300000)snap[k]=v}}catch{}
+ const j=JSON.stringify(snap).replace(/</g,'\\u003c');
+ return '<script>(function(){var D='+j+';var M={getItem:function(k){return k in D?D[k]:null},setItem:function(k,v){D[k]=String(v)},removeItem:function(k){delete D[k]},clear:function(){D={}},key:function(i){return Object.keys(D)[i]||null}};Object.defineProperty(M,"length",{get:function(){return Object.keys(D).length}});try{Object.defineProperty(window,"localStorage",{value:M})}catch(e){}'
+ +'var of=window.fetch;window.fetch=function(u,o){var m=((o&&o.method)||"GET").toUpperCase(),s=String(u&&u.url||u);if(m!=="GET"&&/\\/api\\/(sync|host|admin|marketplace)/.test(s))return Promise.resolve(new Response("{\\"ok\\":true,\\"sandbox\\":true}",{status:200,headers:{"content-type":"application/json"}}));return of.apply(this,arguments)};'
+ +'var oo=indexedDB.open.bind(indexedDB);indexedDB.open=function(n,v){return oo("beta_sb_"+n,v)};try{window.__BETA_SANDBOX=1}catch(e){}})()<\/script>'}
+const betaInject=h=>h.replace(/<head[^>]*>/i,m=>m+betaShim());
+async function betaBase(){if(BETA_BASE)return BETA_BASE;let h=await aget('beta_base_'+APP_BUILD);
+  if(h&&h.includes('window.__BETA_SANDBOX'))h='';
   if(!h){try{const r=await fetch(location.href.split('#')[0],{cache:'no-store'});const t=await r.text();if(/<!doctype html/i.test(t)&&t.length>200000)h=t}catch{}
     if(!h)h='<!doctype html>\n'+document.documentElement.outerHTML;
-    h=h.replace(/<head[^>]*>/i,m=>m+BETA_SHIM);await aput('beta_base',h)}
+    await aput('beta_base_'+APP_BUILD,h)}
   return BETA_BASE=h}
 const BETA_SEED='';
-const BETA=Object.assign({q:[],v:[],log:[],cur:-1,on:false,iv:1,next:0,busy:false,auto:true,tab:'build'},store.get('aix3_beta',{}));BETA.busy=false;
+const BETA=Object.assign({q:[],v:[],log:[],cur:-1,on:false,iv:1,next:0,busy:false,auto:true,tab:'build'},store.get('aix3_beta',{}));BETA.busy=false;if(BETA.v.length&&BETA.m58!==APP_BUILD){BETA.log.unshift({at:Date.now(),t:'Beta rebased onto the live Alpha ('+APP_BUILD+'); '+BETA.v.length+' earlier builds dropped',kind:'warn'});BETA.v=[];BETA.cur=-1}BETA.m58=APP_BUILD;
 const betaSave=()=>{const {busy,...k}=BETA;store.set('aix3_beta',k)};
 const betaLog=(t,kind,extra)=>{BETA.log.unshift({at:Date.now(),t,kind:kind||'info',...(extra||{})});BETA.log=BETA.log.slice(0,1500);betaSave()};
 async function betaHtml(i){const v=BETA.v[i];if(!v)return betaBase();return (await aget('beta_'+v.id))||await betaBase()}
@@ -5033,21 +5039,22 @@ async function renderBeta(){const el=$('#betabody');if(!el)return;const v=BETA.v
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${tabs}</div>`;
   const talk=`<div style="display:flex;gap:8px;margin:10px 0"><input id="betain" placeholder="Talk to Alpha: “add a dark/light toggle”, “build a notes tool”…" style="flex:1"><button class="btn" data-ba="talk">Send</button><button class="btn2" data-ba="queue">Add to Q</button></div>`;
   let body='';
-  if(BETA.tab==='build'){body=talk+`<div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:12px"><div><iframe id="betafr" sandbox="allow-scripts allow-forms allow-modals allow-popups" style="width:100%;height:62vh;border:1px solid var(--b);border-radius:12px;background:#fff"></iframe><div style="display:flex;gap:6px;margin-top:6px"><button class="btn2" data-ba="dl">Download HTML</button><button class="btn2" data-ba="tab">Open in new tab</button><button class="btn2" data-ba="promote">⬆ Promote to main</button></div></div>
-   <div style="max-height:66vh;overflow:auto">${v?`<div class="card" style="padding:10px;margin-bottom:8px"><b>Build ${BETA.cur+1}</b> · ${T(v.at)}<br>${esc(v.ch)}${v.nx?`<div class="note">Next idea: ${esc(v.nx)} <button class="btn2" data-bnx="1">Queue it</button></div>`:''}</div>`:'<div class="note">No builds yet. Talk to Alpha or press Build now.</div>'}
+  if(BETA.tab==='build'){body=talk+`<div style="display:grid;grid-template-columns:minmax(0,1fr)${BETA.side===false?'':' minmax(260px,320px)'};gap:12px"><div><iframe id="betafr" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads" allow="clipboard-write;microphone;fullscreen" style="width:${BETA.dev||'100%'};max-width:100%;height:calc(100vh - 300px);min-height:420px;border:1px solid var(--b);border-radius:12px;background:#07090c;display:block;margin:0 auto"></iframe><div style="display:flex;gap:6px;margin-top:6px"><button class="btn2" data-ba="rebase" title="Discard builds and start again from the live Alpha">⤓ Rebase on live</button><button class="btn2" data-ba="reload">⟳ Reload</button><button class="btn2" data-ba="fs">⛶ Fullscreen</button><button class="btn2" data-dv="390px">📱</button><button class="btn2" data-dv="820px">▭</button><button class="btn2" data-dv="100%">🖥</button><button class="btn2" data-ba="side">${BETA.side===false?'Show Q & log':'Hide Q & log'}</button><span style="flex:1"></span><button class="btn2" data-ba="dl">Download HTML</button><button class="btn2" data-ba="tab">Open in new tab</button><button class="btn2" data-ba="promote">⬆ Promote to main</button></div></div>
+   <div style="max-height:66vh;overflow:auto">${v?`<div class="card" style="padding:10px;margin-bottom:8px"><b>Build ${BETA.cur+1}</b> · ${T(v.at)}<br>${esc(v.ch)}${v.nx?`<div class="note" style="font-size:12px;font-weight:400">Next idea: ${esc(v.nx)} <button class="btn2" data-bnx="1">Queue it</button></div>`:''}</div>`:'<div class="note">No builds yet. Talk to Alpha or press Build now.</div>'}
    ${BETA.log.slice(0,40).map(l=>`<div style="padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span class="mono" style="color:var(--m);font-size:11px">${new Date(l.at).toLocaleTimeString()} · ${l.kind}</span><br>${esc(l.t)}</div>`).join('')}</div></div>`}
   if(BETA.tab==='queue')body=talk+(BETA.q.length?BETA.q.map((q,i)=>`<div class="card" style="padding:10px;margin-bottom:6px;display:flex;gap:8px;align-items:center"><b>${i+1}</b><span style="flex:1">${esc(q.text)}</span><button class="btn2" data-bq="${i}" data-dir="-1">↑</button><button class="btn2" data-bq="${i}" data-dir="1">↓</button><button class="btn2" data-bqd="${i}">✕</button></div>`).join(''):'<div class="note">The Q is empty. '+(BETA.auto?'Alpha will self-improve the Beta each update.':'Add something to build.')+'</div>');
   if(BETA.tab==='versions')body=BETA.v.length?BETA.v.map((x,i)=>`<div class="card" style="padding:10px;margin-bottom:6px;${i===BETA.cur?'border-color:#34d399':''}"><b>Build ${i+1}</b> ${i===BETA.cur?'<span style="color:#34d399">● current</span>':''} · ${T(x.at)} · ${(x.bytes/1024).toFixed(1)} KB · ${Math.round(x.ms/1000)}s ${x.auto?'· self-improve':''}<br><span style="color:var(--m)">Asked:</span> ${esc(x.req.slice(0,200))}<br><span style="color:var(--m)">Changed:</span> ${esc(x.ch)}<div style="margin-top:6px">${i===BETA.cur?'':`<button class="btn2" data-brw="${i}">⟲ Rewind to this build</button>`}</div></div>`).reverse().join('')+`<div class="note">Rewinding makes that build current. The next update continues from it and replaces the later builds.</div>`:'<div class="note">No builds yet.</div>';
   if(BETA.tab==='log')body=`<div style="display:flex;gap:8px;margin-bottom:8px"><input id="betaf" placeholder="Filter the log" style="flex:1"><button class="btn2" data-ba="logdl">Export log</button><button class="btn2" data-ba="logclr">Clear</button></div><div id="betalog">${BETA.log.map(l=>`<div class="bl" style="padding:6px 0;border-bottom:1px solid var(--b);font-size:13px"><span class="mono" style="color:${l.kind==='err'?'#f87171':l.kind==='ok'?'#34d399':'var(--m)'};font-size:11px">${T(l.at)} · ${l.kind}</span>${l.ver!=null?` <button class="btn2" style="padding:1px 6px;font-size:11px" data-brw="${l.ver}">⟲ rewind here</button>`:''}<br>${esc(l.t)}</div>`).join('')||'<div class="note">Nothing yet.</div>'}</div>`;
   el.innerHTML=head+body;
-  const fr=$('#betafr');if(fr)fr.srcdoc=await betaHtml(BETA.cur);
+  const fr=$('#betafr');if(fr)fr.srcdoc=betaInject(await betaHtml(BETA.cur));
   const f=$('#betaf');if(f)f.oninput=()=>{const q=f.value.toLowerCase();el.querySelectorAll('.bl').forEach(d=>d.style.display=d.textContent.toLowerCase().includes(q)?'':'none')};
   const iv=$('#betaiv');if(iv)iv.onchange=()=>{BETA.iv=+iv.value;BETA.next=Date.now()+BETA.iv*60e3;betaLog('Update interval set to '+BETA.iv+' min','set');betaRender()};
   const au=$('#betaauto');if(au)au.onchange=()=>{BETA.auto=au.checked;betaSave()};
   const bi=$('#betain');if(bi)bi.onkeydown=e=>{if(e.key==='Enter'&&bi.value.trim()){betaTalk(bi.value.trim());bi.value=''}};
 }
 const betaRender=()=>{if($('#vbeta')&&$('#vbeta').classList.contains('on'))renderBeta()};
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-ba],[data-bt],[data-brw],[data-bq],[data-bqd],[data-bnx]');if(!t||!t.closest('#betabody'))return;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-ba],[data-bt],[data-brw],[data-bq],[data-bqd],[data-bnx],[data-dv]');if(!t||!t.closest('#betabody'))return;
+  if(t.dataset.dv){BETA.dev=t.dataset.dv;betaSave();const f=$('#betafr');if(f)f.style.width=BETA.dev;return}
   if(t.dataset.bt){BETA.tab=t.dataset.bt;betaSave();return renderBeta()}
   if(t.dataset.brw!=null){const i=+t.dataset.brw;if(!BETA.v[i])return;if(!confirm('Rewind the Beta to build '+(i+1)+'?'))return;BETA.cur=i;betaLog('Rewound to build '+(i+1),'rewind');return renderBeta()}
   if(t.dataset.bq!=null){const i=+t.dataset.bq,j=i+ +t.dataset.dir;if(j<0||j>=BETA.q.length)return;[BETA.q[i],BETA.q[j]]=[BETA.q[j],BETA.q[i]];betaSave();return renderBeta()}
@@ -5058,7 +5065,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-ba],
   if(a==='now')betaBuild(BETA.q.length>1?'loop':true);
   if(a==='talk'&&inp&&inp.value.trim()){betaTalk(inp.value.trim());inp.value=''}
   if(a==='queue'&&inp&&inp.value.trim()){BETA.q.push({id:'q'+Date.now(),text:inp.value.trim(),at:Date.now()});betaLog('Queued: '+inp.value.trim(),'q');inp.value='';renderBeta()}
-  if(a==='dl'||a==='tab'){const h=await betaHtml(BETA.cur),u=URL.createObjectURL(new Blob([h],{type:'text/html'}));if(a==='tab')window.open(u,'_blank');else{const l=document.createElement('a');l.href=u;l.download='aix-alpha-beta-build-'+(BETA.cur+1)+'.html';l.click()}}
+  if(a==='rebase'){if(!confirm('Drop all Beta builds and start again from the current live Alpha?'))return;BETA.v=[];BETA.cur=-1;BETA_BASE='';betaLog('Rebased onto the live Alpha ('+APP_BUILD+')','rewind');return renderBeta()}
+  if(a==='reload'){const f=$('#betafr');if(f)f.srcdoc=betaInject(await betaHtml(BETA.cur));return}
+  if(a==='fs'){const f=$('#betafr');if(f&&f.requestFullscreen)f.requestFullscreen();return}
+  if(a==='side'){BETA.side=BETA.side===false;betaSave();return renderBeta()}
+  if(a==='dl'||a==='tab'){const h0=await betaHtml(BETA.cur),h=a==='tab'?betaInject(h0):h0,u=URL.createObjectURL(new Blob([h],{type:'text/html'}));if(a==='tab')window.open(u,'_blank');else{const l=document.createElement('a');l.href=u;l.download='aix-alpha-beta-build-'+(BETA.cur+1)+'.html';l.click()}}
   if(a==='promote'){const h=await betaHtml(BETA.cur);const u=URL.createObjectURL(new Blob([h],{type:'text/html'}));const l=document.createElement('a');l.href=u;l.download='aix-alpha-PROMOTE-build-'+(BETA.cur+1)+'.html';l.click();BETA.promoted=(BETA.promoted||[]).concat({ver:BETA.cur,at:Date.now()});betaLog('Build '+(BETA.cur+1)+' marked for promotion to main (file downloaded). Main is only replaced after a reviewed push to GitHub.','ok',{ver:BETA.cur});renderBeta()}
   if(a==='logdl'){const u=URL.createObjectURL(new Blob([JSON.stringify(BETA.log,null,1)],{type:'application/json'}));const l=document.createElement('a');l.href=u;l.download='aix-beta-activity.json';l.click()}
   if(a==='logclr'&&confirm('Clear the activity log?')){BETA.log=[];betaSave();renderBeta()}
