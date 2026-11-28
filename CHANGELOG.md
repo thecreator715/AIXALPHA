@@ -345,3 +345,6 @@
 ## v56 — Mobile tap fix
 - Pages with extra panels (Credits, Memory, Plug-ins, and others) now scroll as one page, so panels no longer stack on top of each other and every button gets the tap meant for it.
 - Faster, reliable taps on phones (no double-tap zoom delay on buttons).
+
+## v57
+- Beta Lab added to the More menu (top bar and phone bottom bar).
