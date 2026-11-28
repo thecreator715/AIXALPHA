@@ -362,3 +362,6 @@
 
 ## v61
 - Beta Lab is admin only: hidden from tabs and More for everyone else, blocked in setView, and builds/Q/chat/auto-build refuse to run unless signed in as the owner/admin account.
+
+## v62
+- Beta Lab: the sandboxed Alpha can no longer open Beta Lab itself (stopped nested copies stacking inside each other, which froze the page). Sandbox also ignores Beta build state/auto-build.
