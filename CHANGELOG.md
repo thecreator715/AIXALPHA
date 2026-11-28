@@ -386,3 +386,6 @@
 - Beta Lab never repeats itself: new Q items (auto ideas, Alpha's NEXT line, your chat requests) are checked against everything already built or queued and skipped when similar; the build prompt lists the last 40 changes as "never repeat". When the idea pool runs dry Alpha is asked for new unique ones.
 - Advanced building: production-grade prompt, JS syntax check on every build with one automatic repair round (Alpha is shown the error and fixes it).
 - What changed: after each build the sandbox reloads and outlines the new/changed elements in pink with a badge; a WHAT CHANGED card and a Changes tab list new UI elements, new functions, styled selectors, find/replace diffs, added JS and size delta for every build.
+
+## v69
+- Beta Lab: builds time out (180 s standard, 300 s XQ) so a stuck request cannot block the Q forever; the build counts as failed and retries/drops as before. Fixed the oversized status text in the NOW card.
