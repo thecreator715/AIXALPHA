@@ -372,3 +372,6 @@
 ## v64
 - Beta Lab: auto-build now adds an idea to the Q every 15 s (next idea from Alpha's last NEXT line, else a built-in pool; up to N total, default 12, Q capped at 8) and builds the Q back to back until it is empty.
 - Live activity: a NOW card (phase, current item, elapsed) plus a per-second live feed (preparing, outlining, asking Alpha with seconds waited, applying edits, saving, done/failed). The sandbox is no longer reloaded by log updates. Items that fail twice are dropped from the Q.
+
+## v65
+- Beta Lab: the interval is now in seconds, default 10 s (options 5-120 s). It controls both how often a new idea is added to the Q and how often self-improve builds run when the Q is empty. No more minutes.
