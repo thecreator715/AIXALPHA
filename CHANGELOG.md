@@ -378,3 +378,6 @@
 
 ## v66
 - Beta Lab: the sandbox reloads onto the new build automatically after every build and every rewind, keeps the view you were on, and the header shows "build N/M · reloaded <time>". Your typed message and the rest of the page are no longer re-rendered on each build.
+
+## v67
+- Beta Lab: builds can use ALPHA XQ (Thorough mode + the XQ persona) for advanced work. New "model" selector: Auto (XQ for advanced, long or retried items), Always XQ, Standard only. Your chat mode/persona is restored right after each build request; the live feed and log say when XQ is used.
