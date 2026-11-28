@@ -348,3 +348,7 @@
 
 ## v57
 - Beta Lab added to the More menu (top bar and phone bottom bar).
+
+## v58
+- Beta Lab: Build 0 is now the real AIX Alpha v3.0 app, run in an isolated sandbox (storage shimmed, no access to your real data). Alpha evolves it with surgical css/js/patch edits instead of rewriting the whole file.
+- Beta Lab: "Build all in Q" runs every queued item back to back; auto-build also chains immediately while the Q has items.
