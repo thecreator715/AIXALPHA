@@ -389,3 +389,6 @@
 
 ## v69
 - Beta Lab: builds time out (180 s standard, 300 s XQ) so a stuck request cannot block the Q forever; the build counts as failed and retries/drops as before. Fixed the oversized status text in the NOW card.
+
+## v70
+- Beta Lab runs the Q as a parallel pipeline: up to N items (default 3, "parallel" selector 1-6) are asked from Alpha at the same time while finished replies are applied one at a time onto the latest build, so nothing overwrites anything. The NOW card shows two groups live: ASKING ALPHA and BUILDING. The Q loops until it is empty (plus auto-add), failed items retry once then drop, and the loop keeps going after errors (only credit/sign-in problems pause it).
