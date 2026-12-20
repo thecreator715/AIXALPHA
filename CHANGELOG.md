@@ -401,3 +401,7 @@
 ## v72 — ONYX node ability (XRPL + network)
 - ONYX programs can now reach the network and an XRPL node: `net.get/get_json/post` and `xrpl.node/rpc/server_info/ledger/account_info/balance/lines/tx/book` (read-only JSON-RPC, default node xrplcluster.com).
 - ALPHA ONYX knows the new API (spec section 5b); the in-chat runner supports it.
+
+## v73 — Studio always has the latest build; ONYX runs on XQ
+- Opening Studio now imports the newest code from the current chat session (new code versions are kept in file history, so nothing is lost). It re-imports whenever a newer reply appears.
+- ALPHA ONYX now identifies as running on ALPHA XQ, so the backend gives it the full XQ engine (49K tokens, thorough mode, 2.5x credits).
