@@ -397,3 +397,7 @@
 - New **ONYX** button next to XQ in the mode bar: switches to the ALPHA ONYX persona (XQ engine, Thorough tier, 2.5x credits) with the full ONYX language reference loaded, so Alpha answers with one complete ONYX program.
 - Every ```onyx code block gets **▶ Run ONYX**: the ONYX runtime is built in and runs in a sandboxed window (print output, canvas, 60 fps animation with mouse/keys, emitted files with download and page preview, Copy SVG).
 - Errors show a **Fix with ONYX** button that sends the error and program back to Alpha.
+
+## v72 — ONYX node ability (XRPL + network)
+- ONYX programs can now reach the network and an XRPL node: `net.get/get_json/post` and `xrpl.node/rpc/server_info/ledger/account_info/balance/lines/tx/book` (read-only JSON-RPC, default node xrplcluster.com).
+- ALPHA ONYX knows the new API (spec section 5b); the in-chat runner supports it.
