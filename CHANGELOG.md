@@ -392,3 +392,8 @@
 
 ## v70
 - Beta Lab runs the Q as a parallel pipeline: up to N items (default 3, "parallel" selector 1-6) are asked from Alpha at the same time while finished replies are applied one at a time onto the latest build, so nothing overwrites anything. The NOW card shows two groups live: ASKING ALPHA and BUILDING. The Q loops until it is empty (plus auto-add), failed items retry once then drop, and the loop keeps going after errors (only credit/sign-in problems pause it).
+
+## v71 — ONYX mode
+- New **ONYX** button next to XQ in the mode bar: switches to the ALPHA ONYX persona (XQ engine, Thorough tier, 2.5x credits) with the full ONYX language reference loaded, so Alpha answers with one complete ONYX program.
+- Every ```onyx code block gets **▶ Run ONYX**: the ONYX runtime is built in and runs in a sandboxed window (print output, canvas, 60 fps animation with mouse/keys, emitted files with download and page preview, Copy SVG).
+- Errors show a **Fix with ONYX** button that sends the error and program back to Alpha.
