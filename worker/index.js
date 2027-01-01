@@ -192,7 +192,7 @@ async function edgeSearch1(q) {
 }
 async function viaNode1(env, req, a, nd, prompt, stream, maxTok, mode, images) {
   mode = modeOf(mode); const XQ = /ALPHA XQ, the flagship AIX engine/.test(String(prompt)), XO = nd.cloud ? 18 : XQ ? 2.5 : 1, XI = nd.cloud ? 24 : 1;   // cloud Qwen3.8-Max is billed at ~1.5x its real cost (Haiku-equivalent tokens x24 in, x18 out)
-  maxTok = XQ ? (nd.cloud ? 32768 : 49152) : /BUILD RULE/.test(String(prompt)) ? Math.max(Math.min(maxTok || 4096, 24576), mode === 'eco' ? 18432 : 24576) : Math.min(maxTok || 4096, MODE_TOK[mode] || 4096);
+  maxTok = XQ ? (nd.cloud ? 32768 : 65536) : /BUILD RULE/.test(String(prompt)) ? Math.max(Math.min(maxTok || 4096, 24576), mode === 'eco' ? 18432 : 24576) : Math.min(maxTok || 4096, MODE_TOK[mode] || 4096);
   const imgs = (Array.isArray(images) ? images : []).slice(0, 4).filter((i) => i && i.data);
   const userContent = imgs.length ? [{ type: 'text', text: prompt }, ...imgs.map((i) => ({ type: 'image_url', image_url: { url: 'data:' + String(i.media_type || 'image/png') + ';base64,' + i.data } }))] : prompt;
   let up;
@@ -531,7 +531,7 @@ async function v1Run(env, req, kr, a, b) {
   const msgs = b.messages.slice(-100).map((m) => ({ role: ['system', 'assistant'].includes(m.role) ? m.role : 'user', content: txt(m.content) })).filter((m) => m.content);
   const total = msgs.reduce((n, m) => n + m.content.length, 0);
   if (!msgs.length || total > 400000) return oaiErr(env, req, 400, 'messages empty or too long (limit about 100k tokens)');
-  const XQ = /xq/i.test(String(b.model || '')), maxTok = Math.max(1, Math.min(Number(b.max_tokens || b.max_completion_tokens) || 1024, XQ ? 49152 : 4096)), stream = !!b.stream, id = oaiId(), XM = XQ ? 2.5 : 1;
+  const XQ = /xq/i.test(String(b.model || '')), maxTok = Math.max(1, Math.min(Number(b.max_tokens || b.max_completion_tokens) || 1024, XQ ? 65536 : 4096)), stream = !!b.stream, id = oaiId(), XM = XQ ? 2.5 : 1;
   const temp = typeof b.temperature === 'number' ? Math.max(0, Math.min(b.temperature, 2)) : undefined;
   await env.DB.prepare('UPDATE api_keys SET last=?, requests=requests+1 WHERE key_hash=?').bind(Date.now(), kr.key_hash).run();
   const sse = { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', ...cors(env, req) };

@@ -405,3 +405,10 @@
 ## v73 — Studio always has the latest build; ONYX runs on XQ
 - Opening Studio now imports the newest code from the current chat session (new code versions are kept in file history, so nothing is lost). It re-imports whenever a newer reply appears.
 - ALPHA ONYX now identifies as running on ALPHA XQ, so the backend gives it the full XQ engine (49K tokens, thorough mode, 2.5x credits).
+
+## v74 — ONYX/XQ fixes and higher limits
+- Fixed "connection to the engine dropped before any reply arrived": the request now retries once automatically, and XQ/ONYX streams wait up to 7 minutes for the first tokens (was 2).
+- ONYX mode sends a trimmed language reference (less to read before answering).
+- Higher XQ/ONYX limits: up to 65,536 output tokens per reply (worker cap raised too; needs a worker redeploy), 8x request budget.
+- Synced the embedded ONYX runtime and reference with ONYX 5 (xrpl.*, net.*, node tools).
+- Full-app smoke test: all 18 views on desktop and phone widths, every mode button: no script errors.
